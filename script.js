@@ -7,7 +7,7 @@ const CONFIG = {
   // CARD 1 — CONSULTAS E AGENDAMENTOS (WhatsApp)
   // Número com DDI + DDD, só dígitos. Ex.: "5511999998888"
   whatsapp: {
-    numero: "",
+    numero: "5562991619225",
     mensagem: "Olá! Vim pela página do Dr. Leonardo Pimenta e gostaria de agendar uma consulta."
   },
 

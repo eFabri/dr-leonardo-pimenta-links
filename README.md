@@ -33,11 +33,14 @@ const CONFIG = {
 ## Estrutura
 
 ```
-index.html      # marcação + hotspots dos botões
-styles.css      # estilo, shimmer e modal
-script.js       # configuração (CONFIG) + interações
-assets/fundo.webp  # arte principal otimizada (1440×2160)
+index.html         # marcação + barra marquee + hotspots dos botões
+styles.css         # estilo, shimmer, marquee e modal
+script.js          # configuração (CONFIG) + interações
+assets/hero.webp   # cabeçalho (logo + nome + foto)
+assets/cards.webp  # os 3 cards de serviços
 ```
+
+Entre o cabeçalho e os cards há uma **barra infinita (marquee)** premium com texto em degradê dourado e separadores em ícone SVG.
 
 ## Dev local
 
