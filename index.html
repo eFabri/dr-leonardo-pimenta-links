@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dr. Leonardo Pimenta — Nutrologia & Emagrecimento</title>
+  <meta name="description" content="Dr. Leonardo Pimenta — Nutrologia e Emagrecimento. Consultas, acompanhamento personalizado e Imersão Online." />
+  <meta name="theme-color" content="#0b0a08" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dr. Leonardo Pimenta — Nutrologia & Emagrecimento" />
+  <meta property="og:description" content="Consultas, acompanhamento personalizado e Imersão Online." />
+  <meta property="og:image" content="assets/fundo.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="art" aria-label="Dr. Leonardo Pimenta — Nutrologia e Emagrecimento">
+      <img
+        class="art__img"
+        src="assets/fundo.webp"
+        alt="Dr. Leonardo Pimenta — Nutrologia e Emagrecimento. Consultas e agendamentos, programa de acompanhamento personalizado e Imersão Online."
+        width="1440" height="2160" fetchpriority="high" />
+
+      <!-- Botão 1 — CONSULTAS E AGENDAMENTOS (WhatsApp) -->
+      <a class="hotspot" id="btn-consultas" href="#" target="_blank" rel="noopener"
+         style="--l:33.2%; --t:48.9%; --w:33%; --h:4.2%;"
+         aria-label="Consultas e agendamentos — falar no WhatsApp">
+        <span class="shine" aria-hidden="true"></span>
+      </a>
+
+      <!-- Botão 2 — PROGRAMA DE ACOMPANHAMENTO (placeholder / fluxo) -->
+      <a class="hotspot" id="btn-programa" href="#" target="_blank" rel="noopener"
+         style="--l:33.2%; --t:72.4%; --w:33%; --h:4.2%;"
+         aria-label="Programa de acompanhamento personalizado — mais informações">
+        <span class="shine" aria-hidden="true"></span>
+      </a>
+
+      <!-- Botão 3 — IMERSÃO ONLINE (abre modal lista de espera) -->
+      <button class="hotspot" id="btn-imersao" type="button"
+         style="--l:33.2%; --t:94.2%; --w:33%; --h:4.2%;"
+         aria-label="Imersão Online — entrar na lista de espera"
+         aria-haspopup="dialog">
+        <span class="shine" aria-hidden="true"></span>
+      </button>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 Dr. Leonardo Pimenta. Todos os direitos reservados.</p>
+    </footer>
+  </main>
+
+  <!-- Modal — Lista de espera Imersão Online -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-sub">
+      <button class="modal__close" type="button" data-close aria-label="Fechar">&times;</button>
+
+      <div class="modal__brand">LP</div>
+
+      <div class="modal__body" id="form-view">
+        <h2 class="modal__title" id="modal-title">Imersão Online</h2>
+        <p class="modal__sub" id="modal-sub">Entre na lista de espera e seja avisado em primeira mão sobre a próxima turma.</p>
+
+        <form id="waitlist-form" novalidate>
+          <div class="field">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Seu nome" required />
+          </div>
+          <div class="field">
+            <label for="telefone">Telefone / WhatsApp</label>
+            <input type="tel" id="telefone" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required />
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="voce@email.com" required />
+          </div>
+
+          <button type="submit" class="btn-gold" id="submit-btn">
+            <span class="btn-gold__label">Entrar na lista de espera</span>
+            <span class="shine" aria-hidden="true"></span>
+          </button>
+          <p class="form-note">Seus dados estão seguros e não serão compartilhados.</p>
+        </form>
+      </div>
+
+      <div class="modal__body modal__success" id="success-view" hidden>
+        <div class="success-check" aria-hidden="true">✓</div>
+        <h2 class="modal__title">Você está na lista! </h2>
+        <p class="modal__sub">Obrigado. Em breve entraremos em contato com todos os detalhes da Imersão Online.</p>
+        <button type="button" class="btn-ghost" data-close>Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+/* ============================================================
+   Dr. Leonardo Pimenta — Página de Links
+   ============================================================ */
+:root{
+  --gold-1:#f6e7b0;
+  --gold-2:#dcb85a;
+  --gold-3:#b6862f;
+  --gold-deep:#8a641f;
+  --cream:#f4efe6;
+  --ink:#0b0a08;
+  --panel:#15110b;
+  --panel-2:#1d1810;
+  --line:rgba(214,178,94,.28);
+  --max:480px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+
+body{
+  font-family:"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--cream);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(220,184,90,.14), transparent 60%),
+    radial-gradient(900px 700px at 50% 120%, rgba(220,184,90,.10), transparent 60%),
+    linear-gradient(180deg,#0a0907 0%, #100d09 45%, #0a0907 100%);
+  min-height:100vh;
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+
+.page{
+  width:100%;
+  max-width:var(--max);
+  margin:0 auto;
+  padding:0;
+}
+
+/* ---------- Arte principal + hotspots ---------- */
+.art{
+  position:relative;
+  width:100%;
+  line-height:0;
+}
+.art__img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+/* Botões invisíveis posicionados sobre os botões dourados da arte */
+.hotspot{
+  position:absolute;
+  left:var(--l);
+  top:var(--t);
+  width:var(--w);
+  height:var(--h);
+  border:0;
+  padding:0;
+  background:transparent;
+  border-radius:999px;
+  cursor:pointer;
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .25s ease, filter .25s ease;
+  outline:none;
+}
+.hotspot:focus-visible{
+  box-shadow:0 0 0 3px rgba(246,231,176,.65);
+}
+.hotspot:hover{ transform:scale(1.015); filter:brightness(1.05); }
+.hotspot:active{ transform:scale(.985); }
+
+/* Shimmer — brilho que percorre o botão */
+.shine{
+  position:absolute;
+  top:-40%;
+  left:-75%;
+  width:55%;
+  height:180%;
+  background:linear-gradient(100deg,
+     rgba(255,255,255,0) 0%,
+     rgba(255,255,255,.15) 40%,
+     rgba(255,255,255,.85) 50%,
+     rgba(255,255,255,.15) 60%,
+     rgba(255,255,255,0) 100%);
+  transform:skewX(-18deg);
+  filter:blur(1px);
+  animation:shimmer 4.2s cubic-bezier(.4,.1,.3,1) infinite;
+  pointer-events:none;
+}
+.hotspot:nth-of-type(2) .shine{ animation-delay:.7s; }
+.hotspot:nth-of-type(3) .shine{ animation-delay:1.4s; }
+
+@keyframes shimmer{
+  0%   { left:-75%; }
+  55%  { left:135%; }
+  100% { left:135%; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .shine{ animation:none; opacity:0; }
+}
+
+/* ---------- Rodapé ---------- */
+.footer{
+  text-align:center;
+  padding:26px 20px 38px;
+  padding-bottom:calc(38px + env(safe-area-inset-bottom));
+}
+.footer p{
+  font-size:11.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:rgba(244,239,230,.55);
+  font-weight:400;
+}
+
+/* ---------- Modal ---------- */
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal.is-open{ display:flex; }
+
+.modal__overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(5,4,3,.74);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  animation:fade .3s ease;
+}
+
+.modal__dialog{
+  position:relative;
+  width:100%;
+  max-width:400px;
+  background:
+    radial-gradient(130% 80% at 50% -10%, rgba(220,184,90,.16), transparent 60%),
+    linear-gradient(170deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:34px 26px 30px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.04);
+  animation:pop .38s cubic-bezier(.2,.9,.3,1.1);
+}
+
+.modal__brand{
+  position:absolute;
+  top:-26px;
+  left:50%;
+  transform:translateX(-50%);
+  width:56px;height:56px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Cormorant Garamond",serif;
+  font-weight:700;
+  font-size:26px;
+  letter-spacing:.02em;
+  color:var(--ink);
+  background:linear-gradient(145deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));
+  border-radius:50%;
+  box-shadow:0 10px 24px rgba(182,134,47,.4), inset 0 1px 1px rgba(255,255,255,.6);
+}
+
+.modal__close{
+  position:absolute;
+  top:12px;right:14px;
+  width:34px;height:34px;
+  border:0;background:transparent;
+  color:rgba(244,239,230,.55);
+  font-size:26px;line-height:1;
+  cursor:pointer;border-radius:50%;
+  transition:color .2s, background .2s;
+}
+.modal__close:hover{ color:var(--cream); background:rgba(255,255,255,.06); }
+
+.modal__body{ text-align:center; padding-top:12px; }
+
+.modal__title{
+  font-family:"Cormorant Garamond",serif;
+  font-weight:600;
+  font-size:30px;
+  line-height:1.08;
+  letter-spacing:.01em;
+  background:linear-gradient(135deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:var(--gold-2);
+  margin-bottom:10px;
+}
+.modal__sub{
+  font-size:13.5px;
+  line-height:1.55;
+  color:rgba(244,239,230,.7);
+  font-weight:300;
+  max-width:300px;margin:0 auto 22px;
+}
+
+/* ---------- Formulário ---------- */
+.field{ text-align:left; margin-bottom:14px; }
+.field label{
+  display:block;
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(220,184,90,.85);
+  margin-bottom:6px;
+  font-weight:500;
+}
+.field input{
+  width:100%;
+  padding:13px 15px;
+  font-size:15px;
+  font-family:inherit;
+  color:var(--cream);
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(220,184,90,.25);
+  border-radius:12px;
+  transition:border-color .2s, background .2s, box-shadow .2s;
+}
+.field input::placeholder{ color:rgba(244,239,230,.32); }
+.field input:focus{
+  outline:none;
+  border-color:var(--gold-2);
+  background:rgba(255,255,255,.07);
+  box-shadow:0 0 0 3px rgba(220,184,90,.14);
+}
+.field input.invalid{
+  border-color:#d9686a;
+  box-shadow:0 0 0 3px rgba(217,104,106,.16);
+}
+
+/* Botão dourado (submit) */
+.btn-gold{
+  position:relative;
+  overflow:hidden;
+  width:100%;
+  margin-top:6px;
+  padding:15px 20px;
+  border:0;
+  border-radius:999px;
+  cursor:pointer;
+  font-family:inherit;
+  font-weight:600;
+  font-size:14px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:#2a1e07;
+  background:linear-gradient(145deg,var(--gold-1),var(--gold-2) 48%,var(--gold-3));
+  box-shadow:0 12px 26px rgba(182,134,47,.34), inset 0 1px 1px rgba(255,255,255,.55);
+  transition:transform .2s, box-shadow .2s, filter .2s;
+}
+.btn-gold:hover{ transform:translateY(-1px); filter:brightness(1.04); box-shadow:0 16px 32px rgba(182,134,47,.42), inset 0 1px 1px rgba(255,255,255,.55); }
+.btn-gold:active{ transform:translateY(0); }
+.btn-gold:disabled{ opacity:.7; cursor:wait; }
+.btn-gold .btn-gold__label{ position:relative; z-index:1; }
+.btn-gold .shine{ animation:shimmer 3.6s cubic-bezier(.4,.1,.3,1) infinite; }
+
+.form-note{
+  margin-top:12px;
+  font-size:11px;
+  color:rgba(244,239,230,.4);
+  letter-spacing:.02em;
+}
+
+.btn-ghost{
+  margin-top:8px;
+  padding:12px 28px;
+  background:transparent;
+  border:1px solid var(--line);
+  border-radius:999px;
+  color:var(--cream);
+  font-family:inherit;font-size:13px;letter-spacing:.06em;
+  text-transform:uppercase;cursor:pointer;
+  transition:background .2s,border-color .2s;
+}
+.btn-ghost:hover{ background:rgba(255,255,255,.05); border-color:var(--gold-2); }
+
+/* Sucesso */
+.success-check{
+  width:62px;height:62px;margin:0 auto 16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;color:#2a1e07;
+  background:linear-gradient(145deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));
+  border-radius:50%;
+  box-shadow:0 12px 26px rgba(182,134,47,.4), inset 0 1px 1px rgba(255,255,255,.6);
+  animation:pop .5s cubic-bezier(.2,.9,.3,1.3);
+}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;
+  left:50%;bottom:28px;
+  transform:translateX(-50%) translateY(20px);
+  background:linear-gradient(145deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);
+  color:var(--cream);
+  padding:13px 22px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+  box-shadow:0 14px 34px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;
+  transition:opacity .3s, transform .3s;
+  z-index:200;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ---------- Animações ---------- */
+@keyframes fade{ from{opacity:0} to{opacity:1} }
+@keyframes pop{ from{opacity:0;transform:scale(.94) translateY(8px)} to{opacity:1;transform:scale(1) translateY(0)} }
+
+/* Desktop — arte flutua como cartão */
+@media (min-width:540px){
+  .page{ padding:28px 0 0; }
+  .art{ border-radius:20px; overflow:hidden; box-shadow:0 30px 70px rgba(0,0,0,.55); }
+}
+
+/* Debug: ?debug=1 mostra os hotspots */
+body.debug .hotspot{ background:rgba(255,0,80,.35); outline:1px solid #ff0050; }
