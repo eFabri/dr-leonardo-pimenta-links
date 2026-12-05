@@ -42,8 +42,7 @@ body{
   width:100%;
   overflow:hidden;
   line-height:0;
-  background:#f4efe7;           /* creme do respiro no topo */
-  padding-top:30px;            /* 30px acima do avatar */
+  background:#f4efe7;           /* fallback creme */
 }
 .cards{
   position:relative;
