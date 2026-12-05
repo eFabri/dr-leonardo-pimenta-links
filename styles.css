@@ -37,12 +37,28 @@ body{
 }
 
 /* ---------- Arte (hero + cards) + hotspots ---------- */
-.hero, .cards{
+.hero{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  line-height:0;
+  background:#f4efe7;           /* creme do respiro no topo */
+  padding-top:30px;            /* 30px acima do avatar */
+}
+.cards{
   position:relative;
   width:100%;
   line-height:0;
 }
-.hero__img, .cards__img{
+/* Zoom do hero: amplia ~16% na horizontal, cortando só a margem creme
+   da esquerda e o fundo à direita — nome e rosto ficam intactos. */
+.hero__img{
+  display:block;
+  width:116%;
+  margin-left:-8%;
+  height:auto;
+}
+.cards__img{
   display:block;
   width:100%;
   height:auto;
@@ -71,6 +87,8 @@ body{
 .marquee__track{
   display:flex;
   width:max-content;
+  will-change:transform;
+  -webkit-animation:marquee 26s linear infinite;
   animation:marquee 26s linear infinite;
 }
 .marquee__group{
@@ -101,12 +119,13 @@ body{
   filter:drop-shadow(0 0 4px rgba(220,184,90,.4));
 }
 
+@-webkit-keyframes marquee{
+  from{ -webkit-transform:translateX(0); }
+  to{ -webkit-transform:translateX(-50%); }
+}
 @keyframes marquee{
   from{ transform:translateX(0); }
   to{ transform:translateX(-50%); }
-}
-@media (prefers-reduced-motion:reduce){
-  .marquee__track{ animation:none; }
 }
 
 /* Botões invisíveis posicionados sobre os botões dourados da arte */
@@ -132,11 +151,11 @@ body{
 .hotspot:hover{ transform:scale(1.015); filter:brightness(1.05); }
 .hotspot:active{ transform:scale(.985); }
 
-/* Shimmer — brilho que percorre o botão */
+/* Shimmer — brilho que percorre o botão (transform p/ rodar no mobile) */
 .shine{
   position:absolute;
   top:-40%;
-  left:-75%;
+  left:0;
   width:55%;
   height:180%;
   background:linear-gradient(100deg,
@@ -145,22 +164,26 @@ body{
      rgba(255,255,255,.85) 50%,
      rgba(255,255,255,.15) 60%,
      rgba(255,255,255,0) 100%);
-  transform:skewX(-18deg);
   filter:blur(1px);
-  animation:shimmer 4.2s cubic-bezier(.4,.1,.3,1) infinite;
   pointer-events:none;
+  will-change:transform;
+  -webkit-transform:translateX(-180%) skewX(-18deg);
+  transform:translateX(-180%) skewX(-18deg);
+  -webkit-animation:shimmer 4.2s cubic-bezier(.4,.1,.3,1) infinite;
+  animation:shimmer 4.2s cubic-bezier(.4,.1,.3,1) infinite;
 }
-#btn-programa .shine{ animation-delay:.7s; }
-#btn-imersao .shine{ animation-delay:1.4s; }
+#btn-programa .shine{ -webkit-animation-delay:.7s; animation-delay:.7s; }
+#btn-imersao .shine{ -webkit-animation-delay:1.4s; animation-delay:1.4s; }
 
+@-webkit-keyframes shimmer{
+  0%   { -webkit-transform:translateX(-180%) skewX(-18deg); }
+  55%  { -webkit-transform:translateX(420%) skewX(-18deg); }
+  100% { -webkit-transform:translateX(420%) skewX(-18deg); }
+}
 @keyframes shimmer{
-  0%   { left:-75%; }
-  55%  { left:135%; }
-  100% { left:135%; }
-}
-
-@media (prefers-reduced-motion:reduce){
-  .shine{ animation:none; opacity:0; }
+  0%   { transform:translateX(-180%) skewX(-18deg); }
+  55%  { transform:translateX(420%) skewX(-18deg); }
+  100% { transform:translateX(420%) skewX(-18deg); }
 }
 
 /* ---------- Rodapé ---------- */
